@@ -27,7 +27,7 @@ from model.visualization import visualise_rgb, visualise_semantic, visualise_dep
 
 @gin.configurable
 class XMobilityTrainer(pl.LightningModule):
-    '''Pytorch Lightnining module of x-mobility for training.
+    '''Pytorch Lightning module of x-mobility for training.
     '''
     def __init__(self, weight_decay: float, lr: float,
                  scheduler_pct_start: float):

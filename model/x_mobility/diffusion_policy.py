@@ -50,7 +50,7 @@ class DiffusionPolicy(nn.Module):
             latent_state: latent state of the world model
 
         Outputs:
-            A list of tensor contains both the added noise and prediced noise.
+            A list of tensor contains both the added noise and predicted noise.
     '''
     def __init__(self, latent_state_dim: int, action_n_channels: int,
                  path_n_channels: int, default_denoising_steps: int):
