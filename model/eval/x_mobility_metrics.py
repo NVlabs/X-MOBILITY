@@ -35,7 +35,7 @@ class XMobilityMetrics():
     def _semantic_iou(self, batch, output, prefix):
         if 'semantic_segmentation_1' not in output or 'semantic_label' not in batch:
             return {}
-        # Sementic segmentation IOU (intersection over union) metric scores.
+        # Semantic segmentation IOU (intersection over union) metric scores.
         metrics = {}
         semantic_label_names = SemanticLabel.get_semantic_lable_names()
         pred = torch.argmax(output['semantic_segmentation_1'].detach(), dim=-3)
@@ -52,7 +52,7 @@ class XMobilityMetrics():
         return metrics
 
     def _semantic_f1_score(self, batch, output, prefix):
-        # Sementic segmentation F1 metric scores.
+        # Semantic segmentation F1 metric scores.
         if 'semantic_segmentation_1' not in output or 'semantic_label' not in batch:
             return {}
 
@@ -101,7 +101,7 @@ class XMobilityMetrics():
         metrics[
             f'{prefix}/metrics/action/angular_percentage_error'] = angular_percentage_error
 
-        # MSE metrics.
+        # MAE metrics.
         linear_mae = mean_absolute_error(pred_action[:, :, linear_x_idx],
                                          target_action[:, :, linear_x_idx])
         angular_mae = mean_absolute_error(pred_action[:, :, angular_z_idx],
@@ -119,7 +119,7 @@ class XMobilityMetrics():
         pred_path = output['path'].detach()
 
         metrics = {}
-        # MSE metrics.
+        # MAE metrics.
         metrics[f'{prefix}/metrics/action/path_mae'] = mean_absolute_error(
             pred_path, target_path)
 

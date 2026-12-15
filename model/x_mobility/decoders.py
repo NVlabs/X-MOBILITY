@@ -22,7 +22,7 @@ from torch import nn
 
 
 class AdaptiveInstanceNorm(nn.Module):
-    '''Adpative instance normalisation
+    '''Adaptive instance normalisation
     '''
     def __init__(self,
                  latent_n_channels: int,
@@ -51,7 +51,7 @@ class AdaptiveInstanceNorm(nn.Module):
 
 
 class ConvInstanceNormBlock(nn.Module):
-    '''Block appling conv + adpative instance normalization
+    '''Block applying conv + adaptive instance normalization
     '''
     def __init__(self, in_channels: int, out_channels: int,
                  latent_n_channels: int):

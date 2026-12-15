@@ -33,7 +33,7 @@ class SpeedEncoder(nn.Module):
 
         Args:
             out_channels (int): output channels size
-            speed_normalisation (float): speed normialisation factor
+            speed_normalisation (float): speed normalisation factor
     '''
     def __init__(self, out_channels: int, speed_normalisation: float):
         super().__init__()
@@ -91,8 +91,8 @@ class ImageDINOEncoder(nn.Module):
 
         # Extract attentions
         n, _, h, w = processed_image.shape
-        avg_attension = torch.mean(outputs.attentions[-1], dim=1)
-        cls_attention = avg_attension[:, 0, 1:].view(n, h // 14, w // 14)
+        avg_attention = torch.mean(outputs.attentions[-1], dim=1)
+        cls_attention = avg_attention[:, 0, 1:].view(n, h // 14, w // 14)
 
         return {'image_features': features, 'image_attentions': cls_attention}
 
@@ -145,8 +145,8 @@ class ImageDepthAnythingEncoder(nn.Module):
 
         # Extract attentions
         n, _, h, w = processed_image.shape
-        avg_attension = torch.mean(outputs.attentions[-1], dim=1)
-        cls_attention = avg_attension[:, 0, 1:].view(n, h // 14, w // 14)
+        avg_attention = torch.mean(outputs.attentions[-1], dim=1)
+        cls_attention = avg_attention[:, 0, 1:].view(n, h // 14, w // 14)
 
         ret_dict = {
             'image_features': features,

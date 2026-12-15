@@ -26,7 +26,7 @@ from model.dataset.lerobot_semantic_label import LEROBOT_SEMANTIC_COLORS
 from model.dataset.isaac_sim_semantic_label import SEMANTIC_COLORS
 
 def visualise_semantic(batch: Dict, output: Dict) -> torch.Tensor:
-    '''Visualizes the semantic segmentation groundtruch and prediction
+    '''Visualizes the semantic segmentation groundtruth and prediction
 
     Args:
         batch (Dict): input batch
@@ -55,7 +55,7 @@ def visualise_semantic(batch: Dict, output: Dict) -> torch.Tensor:
 
 
 def visualise_rgb(batch: Dict, output: Dict) -> torch.Tensor:
-    '''Visualizes the rgb groundtruch and prediction
+    '''Visualizes the rgb groundtruth and prediction
 
     Args:
         batch (Dict): input batch
@@ -75,7 +75,7 @@ def visualise_rgb(batch: Dict, output: Dict) -> torch.Tensor:
 
 
 def visualise_depth(batch: Dict, output: Dict) -> torch.Tensor:
-    '''Visualizes the rgb groundtruch and depthprediction
+    '''Visualizes the rgb groundtruth and depth prediction
 
     Args:
         batch (Dict): input batch
